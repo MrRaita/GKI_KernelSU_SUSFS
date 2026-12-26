@@ -173,6 +173,26 @@ runs:
 
         PY
 
+    - name: Stub missing FinaSU path_hide helper
+      # FinaSU v2.2.0 declares and calls susfs_is_fuse_dirent_sus_path() but
+      # neither FinaSU nor susfs4ksu defines it (LyraVoid/FinaSU#128), so
+      # vmlinux does not link. Independent path hiding is unavailable while
+      # SUSFS runs. Drop this step once upstream fixes it.
+      if: inputs.enabled == 'true' && inputs.root_flavor == 'finasu'
+      shell: bash
+      working-directory: ${{ github.workspace }}/kernel
+      run: |
+        set -euo pipefail
+        F=FinaSU/kernel/feature/path_hide.c
+        DECL='extern bool susfs_is_fuse_dirent_sus_path(struct super_block *sb, u64 ino);'
+        if [ -f "$F" ] && grep -qxF "$DECL" "$F"; then
+          sed -i 's/^extern \(bool susfs_is_fuse_dirent_sus_path(.*)\);$/static inline \1 { return false; }/' "$F"
+          grep -n 'susfs_is_fuse_dirent_sus_path' "$F"
+          ! grep -qxF "$DECL" "$F"
+        else
+          echo "::notice::path_hide stub not needed"
+        fi
+
     - name: Enable SUSFS Kernel Configs
       if: inputs.enabled == 'true'
       uses: ./.github/actions/susfs-config
