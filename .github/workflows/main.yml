@@ -243,8 +243,10 @@ jobs:
           # pin.
           PIN_SUKISU_ULTRA="4bec532dd447e2852aa8932afa768255350c103a"
           # FinaSU: susfs-integrated fork of the tiann restructure; master tip
-          # 708bf72d (2026-12-25, tag v2.2.0).
-          PIN_FINASU="708bf72d7864dbcb3c20ff79f09b756e5ce587eb"
+          # 1da3052f (2026-12-27, tag v2.2.1). path_hide.c's
+          # susfs_is_fuse_dirent_sus_path extern declaration is unchanged from
+          # v2.2.0, so the stub step below (LyraVoid/FinaSU#128) still applies.
+          PIN_FINASU="1da3052fbf4020d8887cd405555512fb7f7e42b6"
           # SUSFS (gitlab simonpunk/susfs4ksu): all seven gki-<family> branches
           # are at their 2026-12-18 tip ("KernelSU: fix seccomp_filter_release
           # WARN on 6.6 in disable_seccomp"), still SUSFS v2.4.0. No new
