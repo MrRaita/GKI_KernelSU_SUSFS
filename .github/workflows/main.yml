@@ -243,10 +243,12 @@ jobs:
           # pin.
           PIN_SUKISU_ULTRA="4bec532dd447e2852aa8932afa768255350c103a"
           # FinaSU: susfs-integrated fork of the tiann restructure; master tip
-          # 1da3052f (2026-12-27, tag v2.2.1). path_hide.c's
-          # susfs_is_fuse_dirent_sus_path extern declaration is unchanged from
-          # v2.2.0, so the stub step below (LyraVoid/FinaSU#128) still applies.
-          PIN_FINASU="1da3052fbf4020d8887cd405555512fb7f7e42b6"
+          # b044a462 (2026-12-29, tag v2.2.3). Upstream landed its own fix for
+          # LyraVoid/FinaSU#128 ("kernel: Exclude path hiding backend with
+          # SUSFS sus_path"), so the stub step below now no-ops (the extern
+          # declaration it looks for is gone) -- left in place since it's a
+          # harmless, self-skipping guard rather than something to remove.
+          PIN_FINASU="b044a4626e2877296747018138ed328c0006a7fa"
           # SUSFS (gitlab simonpunk/susfs4ksu): all seven gki-<family> branches
           # are at their 2026-12-18 tip ("KernelSU: fix seccomp_filter_release
           # WARN on 6.6 in disable_seccomp"), still SUSFS v2.4.0. No new
